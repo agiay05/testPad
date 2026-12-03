@@ -2,109 +2,407 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тест-пад: медицинская документация</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guru_Fight</title>
 <style>
-:root{--bg:#eef3f4;--surf:#fff;--tx:#17262b;--mute:#5b6f76;--ln:#cfdadd;--ac:#0f6b73;--ok:#1d7a4a;--okb:#dff3e7;--bad:#b3261e;--badb:#fbe4e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191c;--surf:#18262a;--tx:#e6eef0;--mute:#93a8ae;--ln:#2c4047;--ac:#5ec4cd;--ok:#6fd49b;--okb:#17372a;--bad:#ff8a80;--badb:#3d1f1d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10191c;--surf:#18262a;--tx:#e6eef0;--mute:#93a8ae;--ln:#2c4047;--ac:#5ec4cd;--ok:#6fd49b;--okb:#17372a;--bad:#ff8a80;--badb:#3d1f1d;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--r:#e11d2e;--b:#2563eb;--gold:#d9b44a;--gr:#16171c;--gr2:#24262d;--tx:#f4f4f6;--mu:#9a9ca8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 Georgia,"Times New Roman",serif}
-main{max-width:680px;margin:0 auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 14px system-ui,sans-serif;color:var(--mute)}
-.bar{height:6px;background:var(--ln);border-radius:3px;margin:8px 0 16px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .25s}
-.q{font-size:19px;font-weight:700;margin:0 0 14px}
-.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surf);border:2px solid var(--ln);border-radius:10px;padding:12px 14px;margin:0 0 10px;cursor:pointer}
-.opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.opt.bad{background:var(--badb);border-color:var(--bad)}
-.opt.ok{background:var(--okb);border-color:var(--ok)}
-.opt[disabled]{cursor:default}
-.msg{min-height:24px;font:600 15px system-ui,sans-serif;margin:4px 0 12px}
-.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-.btn{font:600 16px system-ui,sans-serif;border:0;border-radius:10px;padding:12px 18px;background:var(--ac);color:var(--bg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ac);border:2px solid var(--ac)}
-.btn[disabled]{opacity:.35;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-textarea{width:100%;height:150px;background:var(--surf);color:var(--tx);border:2px solid var(--ln);border-radius:10px;padding:10px;font:14px/1.4 ui-monospace,monospace}
-details{margin-top:22px;font:15px system-ui,sans-serif;color:var(--mute)}
-summary{cursor:pointer;font-weight:600}
-h2{margin:0 0 8px}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(180deg,#000,#12060a 60%,#000);background-attachment:fixed;color:var(--tx);font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,#e11d2e12 46px 50px);pointer-events:none}
+body.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+main{position:relative;z-index:2;max-width:1040px;margin:auto;padding:14px 14px 40px}
+[hidden]{display:none!important}
+.hd{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+h1{margin:10px 0 0;text-align:center;font-size:clamp(2.2rem,8vw,4.6rem);line-height:1;font-style:italic}
+h1 span{background:var(--r);padding:0 .25em;margin-right:.1em;display:inline-block;transform:skewX(-10deg)}
+.sub{text-align:center;color:var(--gold);letter-spacing:.35em;font-weight:700;margin:6px 0 18px;text-transform:uppercase}
+.pn{background:var(--gr);border:1px solid #33353e;border-radius:6px;padding:12px;position:relative}
+button{font:inherit;font-weight:700;background:var(--gr2);color:var(--tx);border:2px solid #3a3c46;padding:9px 14px;border-radius:5px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+button:hover{border-color:#fff}
+button.on{background:var(--gold);color:#000;border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{font-family:Impact,sans-serif;font-size:1.7rem;background:var(--r);border-color:var(--r);padding:12px 44px;font-style:italic}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:760px){.pcs{grid-template-columns:1fr}}
+.pc{border-top:6px solid}
+.pc h3{margin:0 0 6px;font-size:1.2rem}
+.pc input{width:100%;font:inherit;font-weight:800;font-size:1.1rem;padding:9px 11px;background:#0b0b0e;color:#fff;border:2px solid #3a3c46;border-radius:5px;margin-bottom:10px}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chs button{padding:4px 2px;font-size:.72rem;text-transform:none;line-height:1.1}
+.chs svg{width:52px;height:auto;display:block;margin:0 auto 2px}
+.desc{margin-top:8px;font-size:.9rem;min-height:8em;line-height:1.45;color:#d6d6de}
+.lbl{text-align:center;color:var(--gold);font-weight:800;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.12em}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+textarea{width:100%;min-height:110px;background:#0b0b0e;color:#fff;border:2px solid #3a3c46;border-radius:5px;padding:9px;font:.95rem/1.4 Consolas,monospace}
+.hint{color:var(--mu);font-size:.85rem;line-height:1.5}
+.ctr{text-align:center;margin:18px 0}
+#p4p{width:100%;border-collapse:collapse;font-size:.95rem}
+#p4p th{color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;text-align:left;padding:6px 8px;border-bottom:2px solid #3a3c46}
+#p4p td{padding:6px 8px;border-bottom:1px solid #2a2c34;vertical-align:middle}
+#p4p td:first-child{font-family:Impact,sans-serif;font-size:1.2rem;color:var(--gold);width:2.2em}
+#p4p tr.top td{background:#d9b44a14}
+#p4p,#p4p tr,#p4p th,#p4p td{background:transparent;text-align:left}#p4p td{white-space:nowrap}#p4p td.hide{white-space:normal}#p4p tr.top td{background:#d9b44a14}#p4p td:nth-child(5),#p4p th:nth-child(5){text-align:center;white-space:nowrap}#p4p .sc,#p4p th:last-child{text-align:right}
+#p4p .fn{display:flex;align-items:center;gap:8px;font-weight:800}
+#p4p .sc{font-weight:800;text-align:right}#p4p th:last-child{text-align:right}
+@media(max-width:560px){#p4p .hide{display:none}}
+/* broadcast scoreboard */
+.sb{display:grid;grid-template-columns:1fr 150px 1fr;gap:8px;margin-bottom:8px;align-items:stretch}
+.fb{background:linear-gradient(90deg,#000c,#0008);border-top:4px solid;padding:8px 12px;border-radius:4px}
+.fb .n{font-family:Impact,sans-serif;font-size:1.25rem;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb .s{font-size:.75rem;color:var(--mu);text-transform:uppercase}
+.bar{height:16px;background:#2b2d35;margin-top:5px;position:relative;overflow:hidden;transform:skewX(-14deg)}
+.bar i{position:absolute;inset:0 auto 0 0;width:100%;transition:width .4s}
+.bar b{position:absolute;inset:0;text-align:center;font-size:.68rem;line-height:16px;color:#fff;text-shadow:0 0 3px #000}
+.en{height:8px}.en i{background:var(--gold);width:0}
+.fb button{width:100%;margin-top:6px;padding:5px;font-size:.78rem}
+.fb button.rdy{background:var(--r);border-color:#fff;animation:pl .6s infinite alternate}
+@keyframes pl{to{transform:scale(1.04)}}
+.fb .st{min-height:1.3em;font-size:.82rem;font-weight:700;color:var(--gold)}
+.fb.frz{box-shadow:0 0 0 3px #8be9ff}
+.cn{text-align:center;display:flex;flex-direction:column;justify-content:center;background:#000;border:2px solid var(--gold);border-radius:4px}
+.cn .r{font-family:Impact,sans-serif;font-size:1.4rem;color:var(--gold)}
+.cn .t{font-size:.8rem;color:var(--mu);text-transform:uppercase}
+/* stage */
+.stage{position:relative;height:250px;overflow:hidden;border-radius:6px;border:1px solid #33353e;background:radial-gradient(ellipse at 50% 0,#4a4d5c 0,#15161b 55%,#000);margin-bottom:10px;transition:transform .5s;transform-origin:50% 70%}
+.stage.zoom{transform:scale(1.18)}
+.crowd{position:absolute;inset:0 0 60% 0;background:radial-gradient(circle,#000a 3px,transparent 4px) 0 0/16px 14px,linear-gradient(#0008,transparent)}
+.cage{position:absolute;inset:0 0 44px;background:repeating-linear-gradient(45deg,#ffffff10 0 1px,transparent 1px 16px),repeating-linear-gradient(-45deg,#ffffff10 0 1px,transparent 1px 16px)}
+.mat{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(#34363f,#0d0d10)}
+.mat::after{content:"GURU_FIGHT";position:absolute;left:0;right:0;top:20px;text-align:center;font-family:Impact,sans-serif;letter-spacing:.4em;color:#ffffff1c;font-size:1.5rem}
+.fgw{position:absolute;bottom:14px;width:130px;transform-origin:50% 100%}
+#fg0{left:20%}#fg1{right:20%}
+.fgw svg{width:130px;height:auto;display:block;overflow:visible}
+#fg1 svg{transform:scaleX(-1)}
+.arm{transform:translate(-32px,-14px)}
+.fgw.punch{animation:lunge var(--dur,.6s) ease-in-out}
+.fgw.punch .arm{animation:arm var(--dur,.6s) ease-in-out}
+.fgw.hurt{animation:recoil var(--dur,.6s) ease-out}
+.fgw.down{animation:down 1.2s forwards}
+@keyframes lunge{35%{transform:translateX(var(--lx))}}
+@keyframes arm{0%,100%{transform:translate(-32px,-14px)}35%{transform:translate(22px,4px)}}
+@keyframes recoil{35%{transform:translateX(var(--kx)) rotate(var(--kr))}}
+@keyframes down{to{transform:translateX(var(--kx)) rotate(var(--kd)) translateY(36px)}}
+.imp{position:absolute;top:30%;z-index:5;transform:translate(-50%,0);font-family:Impact,sans-serif;font-size:2.4rem;color:#fff;background:var(--r);padding:0 10px;clip-path:polygon(0 15%,12% 0,30% 12%,50% 0,70% 12%,88% 0,100% 15%,92% 50%,100% 85%,85% 100%,65% 88%,45% 100%,25% 88%,10% 100%,0 85%,8% 50%);animation:imp .55s forwards;pointer-events:none;padding:10px 26px}
+@keyframes imp{from{transform:translate(-50%,0) scale(.3)}30%{transform:translate(-50%,-6px) scale(1.2)}to{transform:translate(-50%,-14px) scale(1);opacity:0}}
+.fl{position:absolute;left:50%;top:6px;font-family:Impact,sans-serif;font-size:1.8rem;animation:fl .9s forwards;pointer-events:none;z-index:6;white-space:nowrap;text-shadow:0 0 4px #000}
+@keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-50px);opacity:0}}
+.vig{position:fixed;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,transparent 30%,#000d);opacity:0;transition:opacity .5s}
+.vig.on{opacity:1}
+/* question */
+.q{text-align:center;margin-bottom:10px}
+.q .t{font-size:.85rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+.q .w{font-size:clamp(1.5rem,4.6vw,2.5rem);font-weight:800;margin:6px 0 10px}
+.tm{height:8px;background:#2b2d35;overflow:hidden}.tm i{display:block;height:100%;width:100%;background:var(--gold)}
+.opts{display:grid;gap:8px}
+.k{display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;font-size:.8rem!important;padding:0 6px!important;text-transform:none}
+.k span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px}
+.o{display:grid;grid-template-columns:140px 1fr 140px;gap:10px;align-items:center;padding:7px 10px;font-size:clamp(1.05rem,3vw,1.45rem);font-weight:700}
+.o .x{text-align:center}
+.k{height:44px;padding:0;color:#fff;font-size:1.05rem;border-color:transparent}
+.k0{background:var(--r)}.k1{background:var(--b)}
+.k:hover{filter:brightness(1.2);border-color:#fff}
+.o.ok{background:#12351f;border-color:#22c55e}
+.o.n0,.o.n1{opacity:.4;text-decoration:line-through}
+.msg{min-height:2em;text-align:center;font-weight:800;font-size:1.15rem;margin-top:10px;text-transform:uppercase;color:var(--gold)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#000d;text-align:center;font-family:Impact,sans-serif;text-transform:uppercase}
+.ov .big{font-size:clamp(4rem,20vw,10rem);font-style:italic;line-height:1;color:#fff;text-shadow:6px 6px 0 var(--r)}
+.fc{width:min(960px,96vw)}
+.fc .top{color:var(--gold);letter-spacing:.3em;font-size:1.1rem}
+.tape{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0}
+.tape svg{width:min(170px,34vw);height:auto;overflow:visible}
+.tape .b svg{transform:scaleX(-1)}
+.tape b{display:block;font-size:clamp(1.4rem,5vw,2.4rem);font-weight:400}
+.tape small{display:block;color:var(--mu);font-family:"Arial Narrow",sans-serif;letter-spacing:.05em}
+.tape em{display:block;font-style:normal;font-family:"Arial Narrow",sans-serif;color:#ddd;font-size:.9rem;margin-top:4px}
+.tape .v{font-size:clamp(2.5rem,9vw,5rem);color:var(--gold);font-style:italic}
+.cut{position:fixed;left:0;right:0;top:34%;z-index:25;padding:16px 6vw;font-family:Impact,sans-serif;text-transform:uppercase;font-style:italic;font-size:clamp(1.5rem,6vw,3.2rem);animation:cut 1.4s forwards;pointer-events:none;border-top:4px solid #fff;border-bottom:4px solid #fff}
+.cut small{display:block;font-size:.4em;font-style:normal;letter-spacing:.3em;color:#fff9}
+@keyframes cut{from{transform:translateX(-110%)}20%,75%{transform:translateX(0)}to{transform:translateX(110%)}}
+.flash{position:fixed;inset:0;background:#fff;z-index:19;animation:fa .45s forwards;pointer-events:none}
+@keyframes fa{from{opacity:.85}to{opacity:0}}
+.res{text-align:center;margin:10px 0}
+.res .m{font-family:Impact,sans-serif;font-size:clamp(2.2rem,8vw,4.4rem);font-style:italic;text-transform:uppercase;line-height:1}
+.res .w{color:var(--gold);font-size:1.3rem;font-weight:800;margin-top:6px}
+.res svg{width:170px;height:auto;overflow:visible}
+table{border-collapse:collapse;margin:12px auto;width:100%;max-width:600px;background:var(--gr)}
+td,th{padding:7px 10px;border:1px solid #33353e;text-align:center;font-weight:700}
+th{background:#000;color:var(--gold);text-transform:uppercase;font-size:.85rem}
+.snd{position:fixed;top:8px;right:8px;z-index:40;padding:4px 9px}
+.bd{animation:bob 1.1s ease-in-out infinite}
+#fg1 .bd{animation-delay:.5s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.cd{animation:cd .9s ease-out forwards;text-shadow:0 0 40px #e11d2e,6px 6px 0 var(--r)}
+.cd.fight{color:var(--gold);font-size:clamp(4rem,22vw,11rem)}
+@keyframes cd{from{transform:scale(3.4);opacity:0}25%{opacity:1}to{transform:scale(.85);opacity:1}}
+.ov.cdo{background:radial-gradient(circle,#4a0a12 0,#000e 70%)}
+.q .t{font-size:1rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--gold)!important;font-weight:700}
+.q .w{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,5.2vw,2.8rem)!important}
 </style>
 </head>
 <body>
+<div class="vig" id="vig"></div>
+<button class="snd" id="snd">🔊</button>
 <main>
-<div class="top"><span id="cnt"></span><span id="err"></span></div>
-<div class="bar"><i id="pr"></i></div>
-<div id="app"></div>
-<details>
-<summary>Загрузить все свои вопросы</summary>
-<p>Вставьте текст в том же формате (номер, вопрос, варианты <code>1)</code>…, у верного <code>1)+</code>) и нажмите «Загрузить».</p>
-<textarea id="ta" placeholder="1. ВОПРОС&#10;1)+&#10;верный ответ&#10;2)&#10;неверный ответ"></textarea>
-<div class="row" style="margin-top:10px"><button class="btn" id="imp">Загрузить</button><button class="btn ghost" id="rst">Вернуть встроенные</button></div>
-<p id="impmsg"></p>
-</details>
+<section id="setup">
+  <h1 class="hd"><span>Guru</span>_Fight</h1>
+  <p class="sub">Английский · дуэль знаний</p>
+  <div class="pcs" id="pcs"></div>
+  <div class="lbl">Сколько вопросов в бою (по 5 в раунде)</div>
+  <div class="row" id="rds"></div>
+  <div class="lbl">Темы вопросов</div>
+  <div class="row" id="cats"></div>
+  <div class="pn" style="margin-top:14px">
+    <b class="hd" style="font-size:1.2rem">📂 Свои вопросы</b>
+    <p class="hint">Одна строка = один вопрос. Формат: <b>вопрос; верный ответ; неверный; неверный; неверный</b> (разделитель ; или | или Tab). Или просто пары <b>слово; перевод</b> (от 2 строк): неверные ответы подберутся сами. Строки с # игнорируются.</p>
+    <textarea id="uq" placeholder="apple; яблоко&#10;table; стол&#10;She ___ home; goes; go; going; gone"></textarea>
+    <div class="row">
+      <button id="ufb">Загрузить файл (.txt / .csv)</button>
+      <button id="uap">Применить</button>
+      <button id="ucl">Очистить</button>
+      <button id="utp">Скачать шаблон</button>
+    </div>
+    <input type="file" id="uf" accept=".txt,.csv,text/plain,text/csv" hidden>
+    <div class="hint" id="ust" style="text-align:center"></div>
+  </div>
+  <div class="ctr"><button class="go hd" id="go">Выйти в октагон</button><p class="hint" id="wins"></p></div>
+  <div class="pn" id="p4pbox"><div class="lbl" style="margin-top:0">P4P · рейтинг бойцов</div><div style="overflow-x:auto"><table id="p4p"></table></div><div class="hint" style="text-align:center;margin-top:6px">Очки = стартовый рейтинг + 3 за победу − 2 за поражение. Бои считаются автоматически.</div></div>
+</section>
+
+<section id="game" hidden>
+  <div class="sb" id="sb"></div>
+  <div class="stage" id="stage"><div class="crowd"></div><div class="cage"></div><div class="mat"></div>
+    <div class="fgw" id="fg0"></div><div class="fgw" id="fg1"></div></div>
+  <div class="pn q"><div class="t" id="qt"></div><div class="w" id="qw"></div><div class="tm"><i id="tm"></i></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<section id="end" hidden>
+  <div class="res"><div id="eav"></div><div class="m" id="em"></div><div class="w" id="ew"></div></div>
+  <table id="sc"></table>
+  <table id="stats"></table>
+  <div class="row"><button class="go hd" id="again">Реванш</button><button id="menu">В меню</button></div>
+</section>
 </main>
 <script>
-var DEF=[["В случае получения работником при обращении с медицинскими отходами травмы, потенциально опасной в плане инфицирования, необходимо",["составить акт о несчастном случае на производстве в установленной форме","составить протокол о несчастном случае на производстве в произвольной форме","обратиться к врачу","обратиться в управление Роспотребнадзора"],0],["Журнал учета качества предстерилизационной обработки заполняется",["ежедневно","1 раз в неделю","1 раз в месяц","2 раза в месяц"],0],["Общие обязанности работников по охране труда и технике безопасности установлены",["Трудовым кодексом РФ","Федеральным законом об основах охраны здоровья граждан в РФ","санитарно-эпидемиологическими требованиями к эксплуатации помещений, зданий, оборудования и транспорта","Уголовным кодексом РФ"],0],["Палатная санитарка обязана проводить влажную уборку палат в течение смены",["2 раз","1 раза","3 раз","каждые 3 часа"],0],["В приемном отделении стационара медсестра заполняет",["паспортную часть медицинской карты","карту стационарного больного полностью","статистическую карту выбывшего из стационара","журнал учета приема больных и отказов в госпитализации"],0],["В обязанности младшей медсестры по уходу за больными входит",["проведение смены постельного и нательного белья","выполнение инъекций","постановка капельницы","профилактика пролежней"],0],["Журнал учета приема больных и отказов от госпитализации ведется в",["приемном отделении","каждом отделении","каждом кабинете","поликлинике"],0],["Вводный инструктаж по безопасным способам и приемам выполнения работ проводится с лицами",["принимаемыми на временную и постоянную работу","с высшим профессиональным образованием по специальности","со стажем работы в такой же должности более 25 лет","назначенным главным врачом медицинской организации"],0],["Журнал учета качества предстерилизационной обработки заполняется при проведении ___ пробы",["азопирамовой","ортотолуидиновой","бензидиновой","озоновой"],0],["Помощницами по уходу дежурной медицинской сестры в течение смены относятся находящиеся в её распоряжении",["санитар и младшая медсестра по уходу за больными","сестра-хозяйка","процедурная медсестра","старшая медсестра"],0],["При изменении или введении в действие новых стандартов, правил, инструкций по охране труда проводится ___ инструктаж",["внеплановый","первичный","повторный","вводный"],0],["Врачебную тайну составляет информация",["вся, содержащаяся в медицинском документе гражданина","о диагнозе и лечении","об обращении и заболевании","о прогнозе и исходе болезни"],0],["Ответственность за сохранность медицинского оборудования в отделении несет",["старшая медицинская сестра","заведующий отделением","младший медицинский персонал","дежурный врач"],0],["Документом, который заполняется при необычной реакции на прививку, является",["экстренное извещение","журнал учета процедур","тетрадь учета работы процедурной медсестры","протокол времени несчастного случая"],0],["Медсестра процедурного кабинета обеспечивает соблюдение врачебной тайны при выполнении манипуляций путем",["проведения процедуры при отсутствии других пациентов в кабинете или обеспечения конфиденциальности","обсуждения диагноза пациента с коллегами в присутствии других пациентов","ответа на вопросы посторонних лиц о состоянии здоровья пациента","размещения медицинской документации на виду в открытом доступе"],0],["В России основанием возникновения гражданско-правовой ответственности у медицинской организации является",["причинение вреда жизни и здоровью при оказании медпомощи","отсутствие в организации узкоквалифицированных специалистов","наличие коек определенного профиля","недостаточная материально-техническая база"],0],["Температура в «Журнале учета температуры и режима работы холодильного оборудования» для холодильника с вакцинами регистрируется",["дважды в день","только утром","один раз в неделю","только при закладке новой партии вакцин"],0],["Температурный лист пациента заполняется",["утром и вечером","утром","вечером","через день"],0],["Незаконное занятие частной медицинской деятельностью влечет за собой ___ и уголовное наказание",["административное","дисциплинарное","гражданско-правовое","материальное"],0],["Графические изображения в температурном листе результатов обследования пациента выполняет",["медицинская сестра","заведующий отделением","процедурная медсестра","старшая медсестра"],0],["Систематизированные записи заключительных (уточненных) диагнозов, результаты анализов, рентгенологических и других исследований содержит",["медицинская карта амбулаторного больного","лист временной нетрудоспособности","статистический талон","направление к врачу-специалисту"],0],["Форма учета приема пациента в условиях стационара имеет №",["001/у","025/у","007/у","066/у"],0],["Контроль качества сестринской помощи предполагает",["сравнение результатов сестринского вмешательства с планируемыми и ожидаемыми результатами","соблюдение распорядка дня медицинской сестрой","назначение питания пациента в соответствии с заболеванием","сравнение температуры тела, пульса и АД пациента с планируемыми и ожидаемыми результатами"],0],["Стандартные операционные процедуры (СОП) предназначены для",["обеспечения качества и единообразия медицинских манипуляций","сокращения рабочего времени персонала","ведения финансовой отчетности","определения должностных окладов"],0],["Экстренное извещение об инфекционном заболевании оформляется по форме №",["058-у","059-у","033-у","028-у"],0],["Документом, который регламентирует порядок уничтожения медицинских отходов класса Б, является",["санитарные правила и нормы","приказ главного врача медицинской организации","технический паспорт установки по обеззараживанию отходов","методические рекомендации министерства здравоохранения"],0],["Медсестра процедурного кабинета имеет право передавать сведения, составляющие врачебную тайну, без согласия пациента",["органам дознания и следствия по запросу при расследовании тяжких преступлений","близким родственникам пациента, пришедшим за ним","представителям правоохранительных органов по их устному запросу","супругу(е) пациента"],0],["Критерии оценки качества медицинской помощи формируются",["по группам заболеваний или состояний на основе порядков оказания медицинской помощи и клинических рекомендаций","по группам должностей медицинской организации на основе приказа, определяющего качество оказания помощи","на основании количества пациентов за истекший отчетный период","на основании количества жалоб, полученных за истекший отчетный период"],0],["Для внесения изменений в электронный медицинский документ, в котором обнаружена ошибка, необходимо",["создать новый электронный документ, содержащий внесенные изменения, с указанием его связи с исходным документом","удалить исходный документ, создать новый исправленный электронный документ","внести изменения непосредственно в исходный файл без отметки","исправить ошибку устно при следующем визите пациента"],0],["Документом, который фиксирует факт получения медработником травмы (укол, порез) во время работы, является",["журнал учета аварийных ситуаций","служебная записка старшей медицинской сестре","запись в медицинской карте пациента, которому проводилась манипуляция","журнал учета процедур"],0],["Документом, гарантирующим получение бесплатной медицинской помощи в рамках программы госгарантий, является",["страховой полис ОМС","паспорт гражданина РФ","медицинская карта амбулаторного больного","медицинская карта стационарного больного"],0],["Контроль, проводимый старшей медсестрой для обеспечения оптимального функционирования среднего и младшего медперсонала, относится к ___ контролю",["внутреннему","внешнему","плановому","квартальному"],0],["В журнале регистрации операций, связанных с оборотом наркотических средств и психотропных веществ, ответственное лицо заполняет сведения о расходе",["каждого применения","ежедневно","еженедельно","1 раз в месяц"],0],["Журнал регистрации аварийных ситуаций в процедурном кабинете ведется для",["анализа причин инцидентов и их предотвращения","статистики несчастных случаев","привлечения к ответственности","информирования общественности"],0],["В бланке направления на клиническое (биохимическое) лабораторное исследование биологического материала больного в стационаре отсутствует графа",["домашний адрес","отделение, номер истории болезни","диагноз","возраст, пол"],0],["Права и обязанности медицинских организаций и предпринимателей определены в",["Федеральном законе «Об основах охраны здоровья граждан в РФ» 323-ФЗ","Трудовом кодексе РФ","Гражданском кодексе РФ","программе развития здравоохранения"],0],["Форма № 004/У — это",["температурный лист","листок учета движения больных и коек дневного стационара","журнал учета процедур","медицинское свидетельство о смерти"],0],["Информация, составляющая врачебную тайну, может быть разглашена без согласия пациента его законному представителю",["при предъявлении документов, подтверждающих его полномочия","только если пациент находится в бессознательном состоянии","если законный представитель является близким родственником","при устном обращении законного представителя"],0],["В процессе наблюдения за пациентом с отеками в стационаре медсестра записывает данные в",["лист учета водного баланса","температурный лист","лист врачебных назначений","карту сестринского наблюдения"],0],["Полисом обязательного медицинского страхования в РФ является",["документ, удостоверяющий право застрахованного лица на бесплатное получение медицинской помощи на территории РФ","документ, удостоверяющий заключение договора между работодателем и фондом ОМС","договор между гражданином и медицинской страховой компанией","бланк, удостоверяющий право застрахованного лица на получение бесплатной медицинской помощи"],0],["В журнале регистрации операций, связанных с оборотом наркотических средств и психотропных веществ, на каждый из них отводится",["лист","графа","строка","тетрадь"],0],["Критерием качества при проведении вакцинации против гриппа является",["доля лиц, получивших вакцинацию и не заболевших гриппом в эпидсезон","наличие вакцины с актуальным штаммовым составом","соблюдение правил хранения вакцины","наличие информированного согласия"],0],["Решение о проведении вакцинации пациента в детском возрасте должно приниматься",["врачом после общего осмотра пациента с измерением температуры","врачом по желанию родителей без медицинских показаний","врачом в соответствии с национальным календарем прививок","врачом в соответствии с индивидуальным графиком"],0],["Срок хранения электронных медицинских документов составляет",["не менее срока хранения соответствующих медицинских документов на бумажном носителе","не более срока хранения соответствующих документов на бумажном носителе","пять лет с момента последнего обращения пациента","двадцать пять лет при условии резервного копирования на бумажный носитель"],0],["Наиболее эффективная современная система делопроизводства в медицинских организациях предполагает использование",["медицинских информационных систем (МИС)","систем электронного документооборота (СЭД)","облачных хранилищ данных для обмена документами","телемедицинских платформ для консультаций"],0],["Порядок действий медперсонала при возникновении пожара в процедурном кабинете прописан в",["плане эвакуации и инструкции по пожарной безопасности","журнале учета инструктажей","должностной инструкции","техническом паспорте процедурного кабинета"],0],["Документом, который пациент или его законный представитель подписывает перед медицинским вмешательством, является",["информированное добровольное согласие","выписка из истории болезни","направление на анализы","лист ознакомления с правилами внутреннего распорядка"],0],["Сведения о движении пациентов за истекшие сутки указываются за период",["с 9 утра предыдущих суток до 9 утра текущих суток","с 8 утра предыдущих суток до 8 утра текущих суток","с 7 утра предыдущих суток до 7 утра текущих суток","с 10 утра предыдущих суток до 10 утра текущих суток"],0],["При обнаружении просроченного лекарственного препарата в процедурном кабинете медсестра должна",["немедленно изъять из обращения и передать на утилизацию по установленным правилам","переместить в карантинную зону и дождаться прихода старшей медсестры для совместного решения","промаркировать «просрочено» и продолжать хранить в общем шкафу до момента списания","самостоятельно списать и выбросить в контейнер для бытовых отходов"],0],["Основным документом статистического учета оказания медицинской помощи в амбулаторно-поликлинических учреждениях является",["«талон амбулаторного пациента»","«медицинская карта»","«лист временной нетрудоспособности»","«направление на лабораторные исследования»"],0],["Медицинские документы в электронной форме, созданные в процедурном кабинете, хранятся",["в медицинской информационной системе медицинской организации","на личном компьютере медицинской сестры","на флеш-накопителе, принадлежащем сотруднику","в архиве на дисках без подключения к сети"],0],["В России незаконное проведение искусственного прерывания беременности влечет ___ ответственность",["уголовную","гражданско-правовую","административную","дисциплинарную"],0],["В России суррогатной матерью может быть женщина в возрасте от ___ до ___ лет",["20 - 35","17 - 19","36 - 40","42 - 45"],0],["Отношения, возникающие в сфере охраны здоровья граждан РФ, регулируются в",["ФЗ-323 «Об основах охраны здоровья граждан в РФ» и Конституцией РФ","Трудовом кодексе РФ","программе развития здравоохранения","ФЗ «О кооперации»"],0],["Права и обязанности медицинских работников регламентированы в",["Федеральном законе «Об основах охраны здоровья граждан в РФ» 323-ФЗ","Трудовом кодексе РФ","Гражданском кодексе РФ","программе развития здравоохранения"],0],["Основным критерием качества подготовки процедурного кабинета к работе является",["соответствие санитарно-противоэпидемическому режиму","полная укомплектованность медикаментами и расходными материалами","исправность и готовность медицинского оборудования к работе","соответствие параметров микроклимата санитарным нормам"],0],["Палатная медсестра заполняет порционник на лечебное питание (№1-84)",["ежедневно","перед каждым приемом пищи","2 раза в день","1 раз в неделю"],0],["Информированным добровольным согласием на медицинское вмешательство является",["осознанное и добровольное решение пациента пройти медицинскую процедуру","согласие родственников пациента на лечение","документ, подтверждающий оплату медицинских услуг","подтверждение согласия медицинского учреждения провести операцию"],0],["Критерии оценки качества медицинской помощи утверждаются",["приказом Министерства здравоохранения РФ","постановлением Правительства РФ","указом Президента РФ","приказом главного врача соответствующего медицинского учреждения"],0],["Запись в журнале о проведении кварцевания процедурного кабинета делается",["после каждого кварцевания","в конце рабочей смены","перед началом рабочей смены","1 раз в неделю"],0],["В России право граждан на охрану здоровья обеспечивается предоставлением населению ___ помощи",["доступной медико-санитарной","специализированной, в том числе высокотехнологичной","скорой, в том числе скорой специализированной","паллиативной"],0],["Основным преимуществом электронного журнала процедур перед бумажным является",["информационное взаимодействие между медицинскими организациями","свободный доступ к внесению данных для любого сотрудника отделения","полный отказ от необходимости ведения любого бумажного документооборота","менее полное вовлечение граждан в процесс наблюдения за собственным здоровьем"],0],["Народная медицина согласно ФЗ-323 основывается на методах",["оздоровления","лечения","профилактики","диагностики"],0],["Инструкция по применению дезинфицирующего средства хранится",["в месте приготовления рабочего раствора","в сейфе","в кабинете старшей медсестры","у главного врача"],0],["Подписание усиленной квалифицированной электронной подписью медицинских документов в форме электронных документов осуществляется",["в день создания электронного документа","в течение 3 рабочих дней после создания","в течение недели после создания","по мере накопления документов"],0],["Внутренний контроль качества оказания медицинской помощи сестринским персоналом подразумевает проверку обеспечения",["инфекционной безопасности персонала и пациента","режима посещения родственниками пациента","работоспособности приборов учета энергоресурсов","комфортных условий пребывания пациентов"],0],["Экспертиза качества медицинской помощи проводится в целях",["выявления нарушений при оказании медицинской помощи, в том числе оценки своевременности, правильности выбора методов профилактики, диагностики, лечения и реабилитации, степени достижения результата","определения соответствия медицинской деятельности лицензионным требованиям","сбора статистических данных для отчетов о деятельности медицинской организации","установления причинно-следственной связи между действиями врача и последствиями для пациента"],0],["При плановом приеме пациента для лечения в стационар необходимо наличие у пациента",["направления врача поликлиники","выписки из медицинской карты амбулаторного больного","результатов лабораторных и инструментальных исследований","заключения терапевта о возможности оперативного лечения"],0],["Пациент — это",["физическое лицо, которому оказывается медицинская помощь или которое обратилось за ее оказанием независимо от наличия заболевания и от его состояния","физическое лицо, имеющее полис ОМС","физическое лицо, которому установлен диагноз заболевания","физическое лицо, заключившее договор на оказание платных медицинских услуг"],0],["Срок хранения медицинской карты стационарного больного составляет ___ лет",["25","5","10","50"],0],["Доказательством правильного хранения вакцин в «холодовой цепи» является",["записи в журнале температурного режима холодильника","этикетка на флаконе","инструкция к вакцине","словесное подтверждение медицинской сестры"],0],["Обязанностью медсестры процедурного кабинета является",["проведение инвазивных процедур по назначению врача","формирование здорового образа жизни","разработка индивидуальных планов лечения","осуществление наблюдения за пациентами при заболеваниях и (или) состояниях"],0],["Характеристика квалификации, необходимой работнику для осуществления определенного вида профессиональной деятельности, заложена в",["профессиональном стандарте","приказах главного врача","номенклатуре должностей","должностной инструкции"],0],["Одной из основных задач детской поликлиники (отделения) является",["профилактика заболеваемости, смертности и инвалидности детей, пропаганда здорового образа жизни среди детей и членов их семей","организация диспансерного наблюдения детей первого года жизни и подростков","проведение иммунопрофилактики инфекционных заболеваний среди детского населения","оказание специализированной, в том числе высокотехнологичной, медицинской помощи детям"],0],["Социальные показания для искусственного прерывания беременности устанавливаются",["Правительством РФ","федеральным законом","уполномоченным федеральным органом исполнительной власти","законодательным собранием субъекта РФ"],0],["Ответственность за правильность и достоверность сведений, внесенных в прививочную медицинскую документацию, несет",["медицинский работник, осуществляющий иммунизацию","главный врач медицинской организации","старшая медицинская сестра отделения (кабинета)","заведующий отделением"],0],["В России медицинская стерилизация как специальное медицинское вмешательство проводится добровольно",["гражданином старше 35 лет или имеющим не менее двух детей","гражданином старше 30 лет или имеющим не менее одного ребёнка","гражданином, имеющим медицинские показания, без учета возраста и наличия детей","по решению суда в случае признания гражданина недееспособным"],0],["Одним из основных требований к ведению медицинской документации, независимо от ее формы, является",["достоверность, полнота и своевременность внесения сведений","хронологическая последовательность записей и отсутствие исправлений","использование только общепринятых медицинских сокращений","обязательное дублирование всех записей на бумажном носителе"],0],["Основным документом, регламентирующим технологию выполнения простой медицинской услуги (внутримышечная инъекция), является",["алгоритм сестринской манипуляции","приказ главного врача","учебник по сестринскому делу","журнал регистрации процедур"],0],["До передачи в архив медицинская карта пациента, получившего помощь в амбулаторных условиях, хранится в течение (в годах)",["5","3","1","25"],0],["Ведущим критерием общественного здоровья для практического здравоохранения в России является",["заболеваемость населения","демографические показатели","физическое воспитание","инвалидность"],0],["В России преступление по неосторожности в медицинской практике представляет собой деяние, совершенное по ___ или небрежности",["легкомыслию","недосмотру","неадекватности","корысти"],0],["Внутренний контроль качества и безопасности медицинской деятельности в медицинской организации осуществляет",["главный врач медицинской организации и уполномоченный им сотрудник","врачебная комиссия медицинской организации","заведующий структурным подразделением (отделением)","совет медицинских сестер"],0],["Принципом, который должен быть соблюден при ведении электронной документации, является",["конфиденциальность и защита персональных данных пациентов","приоритет бумажной документации над электронными записями","обязательное дублирование каждой записи на бумажном носителе","свободный доступ к редактированию записей медицинскими сестрами"],0],["Об обнаружении педикулеза у пациента ставится отметка",["на титульном листе медицинской карты стационарного больного","в температурном листе","на экстренном извещении","в листе назначений"],0],["Внутренний контроль качества сестринской помощи на первом этапе осуществляется",["старшей медицинской сестрой структурного подразделения, которая осуществляет текущий контроль качества сестринской помощи","главной медицинской сестрой, осуществляющей выборочный контроль качества сестринской помощи в отделениях","врачебной комиссией, проводящей экспертизу качества сестринской помощи при летальных исходах и осложнениях","заместителем главного врача по клинико-экспертной работе, оценивающим качество ведения сестринской документации"],0],["Перечень заболеваний, представляющих опасность для окружающих, утверждается",["Правительством РФ","комитетом по госсанэпиднадзору","федеральным судом","Росздравнадзором"],0],["Обязательными данными пациента, которые содержит медицинская карта амбулаторного больного, являются",["ФИО пациента, паспортные данные, адрес проживания","фамилия врача, подпись заведующего отделением","дата обращения, диагноз заболевания","полис обязательного медицинского страхования"],0],["Дневник в медицинской карте стационарного больного (история болезни) Ф 003/У-80 заполняет",["лечащий врач","постовая медицинская сестра","старшая медицинская сестра","заведующий отделением"],0],["Выговор является видом взыскания",["дисциплинарного","гражданско-правового","административного","исполнительного"],0],["При отказе пациента от медицинского вмешательства необходимо",["задокументировать отказ пациента в медицинской документации","получить подпись пациента об ознакомлении с возможными последствиями отказа","пригласить свидетелей для подтверждения факта отказа","сообщить о случившемся в правоохранительные органы"],0],["Функции справочно-информационного центра о состоянии больных выполняют сотрудники отделения",["приемного","терапевтического","реанимационного","хирургического"],0],["Правовым документом, на котором основывается законодательство в сфере охраны здоровья населения, является",["Конституция РФ","ФЗ «Об основах охраны здоровья граждан в РФ» (№ 323-ФЗ)","международные договоры РФ","указы Президента РФ в сфере охраны здоровья"],0],["За заражение ВИЧ-инфекцией пациента может последовать ___ наказание",["уголовное","дисциплинарное","административное","гражданско-правовое"],0],["В медицинской карте пациента, получающего помощь в стационарных условиях, в условиях дневного стационара, указываются сведения о",["группе крови","массе тела","семейном положении","прохождении диспансеризации"],0],["Обязательным документом для проведения профилактического медицинского осмотра пациента является",["информированное добровольное согласие на медицинское вмешательство","устное согласие пациента","личная анкета пациента","договор на оказание медицинских услуг"],0],["Обеспечение возможности ознакомления пациента (или его законного представителя) с медицинскими документами, оформленными в форме электронных документов, осуществляется",["путем предоставления копии на бумажном носителе","только путем устного информирования","через публичный доступ в интернете","по решению суда"],0],["К линейным руководителям медицинской организации относятся",["главный врач, заведующие отделениями","заведующие подразделениями","руководители функциональных структур","врачи общей практики, врачи-специалисты"],0],["Гражданин РФ имеет право самостоятельно принимать решение об отказе от медицинского вмешательства с (в годах)",["15","16","18","21"],0],["В России распространение сведений о личной или семейной тайне влечет ответственность",["уголовную","материальную","административную","дисциплинарную"],0],["Часть медицинской карты, которую заполняет медсестра приемного отделения, называется",["паспортной","анамнезом жизни","направлением на обследование","эпикризом"],0],["Информация о подписании электронного медицинского документа электронной подписью должна содержать следующий текст",["документ подписан электронной подписью","документ сверен с оригиналом","копия верна","электронная подпись проверена"],0],["В Российской Федерации права пациента регламентируются",["Федеральным законом «Об основах охраны здоровья граждан» (№323-ФЗ)","Гражданским кодексом РФ (в части возмещения вреда здоровью)","Конституцией РФ","ФЗ «Об обязательном медицинском страховании в РФ» (№ 326-ФЗ)"],0],["Документом, регламентирующим деятельность медицинской сестры, является",["должностная инструкция","журнал учета работы медсестры","журнал учета процедур","история болезни пациента"],0],["Документом, в котором фиксируется отказ пациента от медицинского вмешательства, является",["медицинская карта пациента","информированное добровольное согласие на медицинское вмешательство","согласие на обработку персональных данных","заявление о выписке из медицинской организации"],0],["Информация, составляющая врачебную тайну, может быть разглашена",["по запросу органов дознания и следствия, суда в связи с расследованием или судебным разбирательством","с разрешения руководителя медицинской организации и врачебной комиссии","с разрешения органа исполнительной власти, контролирующего качество медицинской деятельности","с письменного разрешения лечащего врача и руководителя медицинской организации"],0],["Документ, который заполняют в приемном отделении независимо от факта госпитализации пациента, является",["журнал учета приема больных и отказов о госпитализации","медицинская карта стационарного больного","статистическая карта выбывшего из стационара","журнал учета инфекционных больных"],0],["Журнал регистрации операций, связанных с оборотом наркотических средств и психотропных веществ должен быть",["пронумерован, прошнурован, иметь печать и подпись руководителя медицинской организации","заполнен только от руки шариковой ручкой, без использования печатающих устройств","ежемесячно распечатан (при любой форме ведения) и заверен у нотариуса","передан на хранение в архив в течение 5 лет, после чего уничтожен без составления акта"],0],["Документом, определяющим сроки и правила хранения ампулированных лекарственных средств в процедурном кабинете, является",["приказ Минздрава России от 29.04.2025 № 260н «Об утверждении правил хранения лекарственных средств для медицинского применения»","приказ главного врача «О назначении ответственных лиц за хранение и учет лекарственных средств»","журнал предметно-количественного учета лекарственных средств","СОП «Порядок размещения лекарственных средств в процедурном кабинете»"],0],["Инструкция по охране труда для медсестры процедурного кабинета утверждается",["главным врачом медицинской организации","старшей медицинской сестрой","руководителем профсоюзного комитета","заведующим отделением"],0],["В России разглашение врачебной тайны влечет ___ ответственность",["уголовную","гражданско-правовую","административную","дисциплинарную"],0],["В Российской Федерации эвтаназия как медицинское вмешательство",["запрещена в любом случае","осуществляется для лиц, страдающих неизлечимыми заболеваниями","проводится для новорожденных с врожденными дефектами","разрешена для преступников по решению суда"],0],["Документ, который регламентирует правила обработки рук медицинского персонала, является",["СанПиН 3.3686-21","МУ 3.5.1.3674-20 «Обеззараживание рук медицинских работников и кожных покровов пациентов»","приказ главного врача «Об утверждении СОП по обработке рук»","должностная инструкция медицинской сестры процедурного кабинета"],0],["Унифицированные формы медицинской документации, используемые в медицинских организациях, утверждены",["приказом Министерства здравоохранения РФ","постановлением Правительства РФ","указом Президента РФ","приказом Федеральной антимонопольной службы РФ"],0],["Медицинской услугой является",["медицинское вмешательство или комплекс медицинских вмешательств, направленных на профилактику, диагностику и лечение заболеваний","комплекс медицинских вмешательств, направленных на профилактику заболеваний","диагностика и лечение заболеваний","медицинская реабилитация"],0],["Нормативным документом, регламентирующим санитарно-противоэпидемиологический режим медицинской организации, является",["СанПиН 2.1.3678-20","Трудовой кодекс РФ","Конституция РФ","Этический кодекс медсестры России"],0],["Предоставление сведений, составляющих врачебную тайну, без согласия гражданина или его законного представителя допускается при",["угрозе распространения инфекционных заболеваний, массовых отравлений и поражений","письменном обращении близких родственников пациента, в случае его смерти","обращении представителей СМИ, с разрешения руководителя медицинской организации","письменном обращении адвоката, представившего нотариально оформленную доверенность на ведение судебного дела"],0],["Применение принудительных мер медицинского характера в отношении лиц, страдающих психическими расстройствами, допускается по",["решению суда","решению лечащего врача","решению законного представителя","желанию пациента"],0],["Предоставление сведений, составляющих врачебную тайну, без согласия гражданина или его законного представителя допускается в случае",["обмена информацией медицинскими организациями в целях оказания медицинской помощи","письменного обращения близких родственников пациента, в случае его смерти","письменного обращения представителей СМИ при наличии аккредитации","письменного обращения адвоката при наличии нотариально оформленной доверенности на ведение судебного дела"],0],["Ответственность за вред, причиненный здоровью пациента при оказании медицинской помощи, несет",["медицинская организация","лечащий врач","заведующий отделением","министерство здравоохранения субъекта РФ"],0],["Одним из основных принципов охраны здоровья согласно ФЗ от 21.11.2011 № 323-ФЗ является",["приоритет интересов пациента при оказании медицинской помощи","медицинское страхование граждан","государственное управление здравоохранением","муниципальное управление здравоохранением"],0],["Этической основой профессиональной деятельности медицинской сестры является",["гуманность и милосердие","всесторонний уход за пациентом","восстановление здоровья пациента","предупреждение заболеваний"],0],["Основным условием сестринской деятельности является",["профессиональная компетентность","гуманное отношение к пациенту","уважение человеческого достоинства","восстановление здоровья пациента"],0],["Разглашение врачебной тайны возможно в случае",["опасности распространения некоторых инфекционных заболеваний","некоторых генетических дефектов у одного из супругов","по просьбе руководителя","по просьбе ближних родственников"],0],["Врачебную тайну составляет информация",["о диагнозе, лечении и иные сведения, полученные при обследовании и лечении","зафиксированная в медицинской карте стационарного больного","полученная от самого пациента при личной беседе","о пациенте, которую медицинский работник считает нужным скрыть"],0],["Информированное добровольное согласие пациента на медицинское вмешательство оформляется",["перед медицинским вмешательством","после первичного осмотра врачом","после медицинского вмешательства","перед постановкой диагноза"],0],["Медицинских работников, отказывающихся от прохождения обязательных периодических медицинских осмотров",["не допускают к работе","штрафуют","увольняют с работы","направляют на принудительное обследование"],0],["Инструктажи по обучению безопасным способам и приемам выполнения работ в медицинской организации бывают",["вводными, первичными, повторными","вводными, начальными","первичными, профессиональными","повторными, профилактическими"],0],["Повторный инструктаж по обучению безопасным способам и приемам выполнения работ все работники обязаны проходить",["не реже одного раза в полгода","не реже одного раза в год","не реже одного раза в два года","ежемесячно"],0],["Первичный инструктаж по обучению безопасным способам и приемам выполнения работ должен проводиться",["непосредственно на рабочем месте до начала исполнения работником своих профессиональных обязанностей","после прохождения работником испытательного срока","по окончании первого трудового дня","по распоряжению руководителя медицинской организации"],0],["Срок действия свидетельства об аккредитации специалиста на территории РФ составляет",["5 лет","3 года","1 год","10 лет"],0],["Согласие на медицинское вмешательство в отношении лица, признанного в установленном законом порядке недееспособным, подписывает",["опекун","лечащий врач","главный врач","прокурор"],0],["Деонтология — это",["совокупность профессиональных правил поведения","завоевание социального доверия личности","обязательства перед преподавателями, коллегами, учениками","исполнение законодательства"],0],["Повышать квалификацию медицинская сестра должна",["постоянно в течение всей профессиональной жизни","при выявлении нарушений технологии выполнения процедур","по потребности, определяемой самой медицинской сестрой","по мере необходимости, определяемой руководством"],0],["Мытье рук с мылом перед едой пациентам, утратившим способность к самообслуживанию, входит в обязанности",["младшей медсестры по уходу за больными","палатной санитарки","буфетчицы","палатной или процедурной медсестры"],0],["Термин «деловая субординация» означает",["распоряжения старшего по должности являются обязательными для подчиненных","демократизм в отношении коллег","подчинение коллегам","неподчинение старшему по должности"],0],["В общении с коллегами, руководством медицинской сестре следует",["соблюдать субординацию","держать дистанцию","демонстрировать свое превосходство","идти на конфронтацию"],0],["Согласие на медицинское вмешательство оформляется",["в письменной форме","в форме гражданско-правового договора","в нотариальной форме","только в присутствии адвоката"],0],["Медицинские сестры и младший медицинский персонал по отношению друг к другу должны соблюдать принцип",["сотрудничества","высокомерия","грубости","снисхождения"],0],["Уважение частной жизни человека со стороны медицинского работника предполагает",["сохранение тайны о состоянии его здоровья","отказ от выяснения его семейного статуса","соблюдение его избирательного права","передачу сведений о характере заболевания пациента его работодателям"],0],["Под неразглашением сведений о пациенте понимают",["врачебную тайну","эмпатию","соррогению","эгротогению"],0],["Для формирования листка временной нетрудоспособности в форме электронного документа пациенту необходимо предоставить",["паспорт и СНИЛС","только полис ОМС","медицинскую карту амбулаторного больного","только паспорт"],0],["Уничтожение использованных ампул наркотических препаратов в стационарных условиях проводится",["специальной комиссией с составлением акта","старшей медсестрой","дежурной медсестрой","лечащим врачом"],0],["Охрана здоровья является задачей",["граждан, государства, общества и медицинских работников","только государства","всего общества","пациента и медицинских работников"],0],["Право граждан РФ на охрану здоровья гарантируется",["Конституцией РФ и ФЗ «Об основах охраны здоровья граждан в РФ»","Трудовым кодексом РФ","Гражданским кодексом РФ","Программой развития здравоохранения"],0],["Информированное добровольное согласие гражданина для проведения диспансеризации",["обязательно","не имеет значения","не обязательно","оформляется по требованию пациента"],0],["Источником изучения заболеваемости по обращаемости в медицинскую организацию является",["статистический талон уточненных диагнозов","медицинская карта стационарного больного","контрольная карта диспансерного наблюдения","листок временной нетрудоспособности"],0],["Учетной формой для изучения инфекционной заболеваемости является",["экстренное извещение об инфекции, отравлении или реакции на прививку","статистический талон уточнения диагноза","медицинская карта амбулаторного больного","медицинская карта стационарного больного"],0],["При выявлении нарушений работниками требований безопасности труда проводится инструктаж",["внеплановый","первичный","повторный","вводный"],0],["Журнал учета работы бактерицидной лампы (установки) заполняется",["при каждом включении","ежедневно","1 раз в неделю","1 раз в месяц"],0],["Проявление субординации в деятельности медицинской сестры означает",["выполнение указаний старшего по должности и уважительное руководство деятельностью младшего по должности","сохранение сведений о пациенте","организацию условий, способствующих выздоровлению пациента","чёткое выполнение медицинской сестрой своих профессиональных обязанностей"],0],["К первичной медицинской документации поликлиники относится",["медицинская карта пациента, получающего помощь в амбулаторных условиях","медицинская карта стационарного больного","статистическая карта выбывшего из стационара","направление на лечение в стационарных условиях"],0],["За подделку медицинских документов законодательством РФ предусматривается",["уголовная ответственность","выговор","строгий выговор","наказание не предусматривается"],0],["Для регистрации лиц, поступающих в стационар, ведется",["журнал учета пациентов и отказов от госпитализации (ф 001/у)","медицинская карта стационарного больного (ф 003/у)","листок учета движения больных и коечного фонда (ф 007/у)","статистическая карта выбывшего из стационара (ф 066/у)"],0],["Гражданин имеет право на выбор врача-терапевта участкового не чаще, чем один раз в",["один год","три года","четыре года","два года"],0],["Запись о проведении кварцевания процедурного кабинета делается",["после каждого кварцевания","в конце рабочей смены","перед началом рабочей смены","1 раз в неделю"],0],["Управление сестринской деятельностью в медицинской организации осуществляет",["главная медицинская сестра","старшая медицинская сестра","главный врач","заместитель главного врача по лечебному делу"],0],["Функциональные обязанности и должностные инструкции медицинских работников разрабатываются работодателем на основе",["профессиональных стандартов","порядков оказания медицинской помощи","стандартов медицинской помощи","учебников по сестринскому делу"],0],["Специальные журналы учета операций, связанных с обращением лекарственных средств для медицинского применения",["заверены печатью и подписью руководителя медицинской организации","подписаны постовой медсестрой","подписаны заведующим отделения","заполнены в произвольной форме"],0],["К преступлениям против общественной безопасности, порядка и здоровья относятся",["нарушение правил борьбы с эпидемиями","злоупотребление служебным положением","клевета, оскорбление","взяточничество"],0],["Ответственность за полноту и своевременность заполнения титульного листа медицинской карты стационарного больного в приёмном отделении несёт",["медицинская сестра приемного отделения","регистратор","санитарка","старшая медицинская сестра отделения"],0],["Журнал учета приема больных и отказов от госпитализации ведется в",["приемном отделении","каждом отделении","каждом кабинете","поликлинике"],0],["Записи в «Температурном листе» ведет",["постовая медицинская сестра","лечащий врач","старшая медицинская сестра","процедурная медицинская сестра"],0],["Документ приёмного отделения, который заполняется независимо от того, госпитализирован пациент или нет",["журнал учета приема больных и отказов в госпитализации","медицинская карта стационарного больного","статистическая карта выбывшего из стационара","журнал учёта инфекционных больных"],0],["Организует и координирует работу медицинских сестёр отделения (подразделения), находящихся в её подчинении,",["старшая медицинская сестра","палатная (постовая) медсестра","заведующий отделением","младшая медсестра по уходу"],0]];
-var Q=[],order=[],pos=0,tries=0,wrongFirst=0,done=false,answered=false;
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
-var $=function(i){return document.getElementById(i)};
-function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function start(list){Q=list;order=shuf(Q.map(function(_,i){return i}));pos=0;wrongFirst=0;render()}
-function render(){
-  var app=$("app");app.innerHTML="";
-  $("cnt").textContent="Вопрос "+Math.min(pos+1,Q.length)+" из "+Q.length;
-  $("err").textContent="Ошибок: "+wrongFirst;
-  $("pr").style.width=(pos/Q.length*100)+"%";
-  if(pos>=Q.length){
-    var h=document.createElement("div");
-    h.innerHTML="<h2>Готово</h2><p>Вопросов: "+Q.length+". С первой попытки неверно: "+wrongFirst+".</p>";
-    var b=document.createElement("button");b.className="btn";b.textContent="Пройти заново";b.onclick=function(){start(Q)};
-    h.appendChild(b);app.appendChild(h);return}
-  var q=Q[order[pos]];answered=false;var first=true;
-  var p=document.createElement("p");p.className="q";p.textContent=cap(q[0]);app.appendChild(p);
-  var idx=shuf(q[1].map(function(_,i){return i}));
-  var msg=document.createElement("div");msg.className="msg";msg.setAttribute("aria-live","polite");
-  var nx=document.createElement("button");nx.className="btn";nx.textContent="Следующий вопрос";nx.disabled=true;
-  nx.onclick=function(){pos++;render()};
-  idx.forEach(function(i){
-    var b=document.createElement("button");b.className="opt";b.textContent=cap(q[1][i]);
-    b.onclick=function(){
-      if(answered||b.classList.contains("bad"))return;
-      if(i===q[2]){b.classList.add("ok");answered=true;msg.className="msg ok";msg.textContent="Верно";nx.disabled=false;nx.focus();
-        app.querySelectorAll(".opt").forEach(function(o){o.disabled=true});}
-      else{b.classList.add("bad");b.disabled=true;msg.className="msg bad";msg.textContent="Неверно, попробуйте другой вариант";
-        if(first){first=false;wrongFirst++;$("err").textContent="Ошибок: "+wrongFirst}}
-    };
-    app.appendChild(b)});
-  app.appendChild(msg);app.appendChild(nx);
-}
-function parse(t){
-  var lines=t.split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean);
-  var out=[],cur=null,opt=null;
-  lines.forEach(function(l){
-    var m=l.match(/^(\d{1,2})\)\s*(\+)?\s*(.*)$/);
-    if(m){
-      if(cur===null)return;
-      if(m[3]){cur.o.push(m[3]);if(m[2])cur.c=cur.o.length-1;opt=null}
-      else{opt={plus:!!m[2]};}
-      return}
-    if(opt){cur.o.push(l);if(opt.plus)cur.c=cur.o.length-1;opt=null;return}
-    var q=l.match(/^(\d{1,3})\.\s*(.+)$/);
-    if(q){if(cur&&cur.o.length>1&&cur.c>=0)out.push([cur.q,cur.o,cur.c]);cur={q:q[2],o:[],c:-1};return}
-    if(l.charAt(0)==="ⓘ")return;
-    if(cur&&cur.o.length===0)cur.q+=" "+l;
-  });
-  if(cur&&cur.o.length>1&&cur.c>=0)out.push([cur.q,cur.o,cur.c]);
-  return out}
-$("imp").onclick=function(){
-  var r=parse($("ta").value);
-  if(r.length<1){$("impmsg").textContent="Вопросы не найдены. Проверьте формат: «1. Вопрос», затем «1)+» или «1)» и текст вариантов.";return}
-  $("impmsg").textContent="Загружено вопросов: "+r.length;start(r)};
-$("rst").onclick=function(){$("impmsg").textContent="";start(DEF)};
-start(DEF);
+/* Вымышленные бойцы-архетипы (не реальные люди) */
+const F=[
+{n:'Борец',k:'Боец 1',c:'Дагестан',sp:'Вольная борьба и самбо',bio:'Вырос в горном ауле, с детства на ковре. Не даёт сопернику встать.',s:'#e2b38f',h:'#2a1c10',b:1,sh:'#b91c1c',d:'Тяжёлая рука: урон +3, но ошибка стоит 8 HP',u:'Бросок через бедро'},
+{n:'Нокаутёр',k:'Боец 2',c:'Ирландия',sp:'Бокс и ударная стойка',bio:'Бьёт первым и точно: один левый кросс решает бой.',s:'#f0cfb0',h:'#7a4a22',b:1,sh:'#15803d',d:'Молния: ответ быстрее 3 сек даёт +4 урона',u:'Левый кросс'},
+{n:'Каратист',k:'Боец 3',c:'Япония',sp:'Карате',bio:'Держит дистанцию и ломает ритм неожиданными ударами ногами.',s:'#e8c39e',h:'#111',sh:'#e5e5e5',d:'Критический удар: 25% шанс удвоить урон',u:'Вертушка'},
+{n:'Универсал',k:'Боец 4',c:'Нигерия',sp:'Смешанные единоборства',bio:'Умеет всё: стойка, борьба и партер. Подстраивается под любого.',s:'#6b4128',h:'#111',sh:'#1d4ed8',d:'Заряд: спецприём копится быстрее',u:'Колено в прыжке'},
+{n:'Грэпплер',k:'Боец 5',c:'Бразилия',sp:'Бразильское джиу-джитсу',bio:'Тащит бой в партер и душит. Терпеливый, как удав.',s:'#c98f62',h:'#2a1c10',sh:'#7c3aed',d:'Восстановление: +6 HP за верный ответ',u:'Удушающий'},
+{n:'Тайский боксёр',k:'Боец 6',c:'Таиланд',sp:'Муай-тай',bio:'Локти, колени и стальные голени. Подбородок не пробить.',s:'#d9a37a',h:'#111',sh:'#f59e0b',d:'Стальной подбородок: ошибки не отнимают HP',u:'Лоу-кик'},
+{n:'Самир Бациев',k:'Горец',pap:1,dn:'Самир',c:'с кумыкских гор',sp:'Вольная борьба',bio:'Горец с кумыкских гор: упорный, терпеливый и никогда не сдаётся.',s:'#d6a47a',h:'#111',b:1,sh:'#0f766e',d:'Сила кумыкских гор: каждый 3-й верный ответ подряд бьёт ×2',u:'Горный обвал'},
+{n:'Дамир Тотоев',k:'Орёл',mt:1,dn:'Дамир',c:'с осетинских гор',sp:'Вольная борьба',bio:'Парень с осетинских гор: быстрый, как орёл, и стойкий, как скала.',s:'#e0b08a',h:'#3a2a1a',sh:'#9a3412',d:'Дух осетинских гор: ошибка не сбрасывает серию',u:'Орлиный бросок'},
+{n:'Нургали Гуру',k:'Босс',dn:'Нургали Гуру',boss:1,c:'ГЛАВНЫЙ БОСС',sp:'Все виды единоборств',bio:'Главный босс Guru_Fight. Сильнейший боец, которого мечтают победить все.',s:'#d9a37a',h:'#111',b:1,sh:'#b8860b',d:'Босс: 130 HP, урон +5, 25% крит, быстрая энергия, ошибки не отнимают HP',u:'Удар Гуру'}];
+const GC=['#e11d2e','#2563eb'],CN=['КРАСНЫЙ УГОЛ','СИНИЙ УГОЛ'];
+const K=[['KeyA','KeyS','KeyD','KeyF'],['KeyJ','KeyK','KeyL','Semicolon']],KL=[['A','S','D','F'],['J','K','L',';']],SPK={KeyE:0,KeyI:1};
+function fsvg(f,g){const k=f.s;return `<svg viewBox="0 0 150 200">${f.mt?`<path d="M-8 196L20 78L42 120L74 14L108 120L130 70L158 196Z" fill="#5f7384" opacity=".75"/><path d="M74 14L55 58L66 52L74 62L83 51L93 58Z" fill="#fff" opacity=".9"/><path d="M20 78L8 104L18 98L25 106L33 99L38 106Z" fill="#fff" opacity=".85"/><path d="M130 70L118 96L128 90L135 98L143 91L148 98Z" fill="#fff" opacity=".85"/>`:''}${f.boss?`<circle cx="112" cy="42" r="17" fill="#f1e9b8" opacity=".4"/><g fill="#7d7f86" stroke="#44464c" stroke-width="2"><rect x="8" y="76" width="15" height="114"/><rect x="40" y="76" width="15" height="114"/><rect x="3" y="64" width="57" height="14" rx="2" fill="#8f9199"/><rect x="96" y="82" width="15" height="108"/><rect x="128" y="82" width="15" height="108"/><rect x="91" y="70" width="57" height="14" rx="2" fill="#8f9199"/><rect x="66" y="128" width="13" height="62" fill="#6c6e75"/></g><path d="M0 192Q40 182 75 190Q112 182 150 192V200H0Z" fill="#2f5a34" opacity=".8"/>`:''}<ellipse cx="72" cy="193" rx="46" ry="7" fill="#000a"/><g class="bd"><path d="M60 118L44 184" stroke="${k}" stroke-width="17" stroke-linecap="round"/><path d="M76 118L100 182" stroke="${k}" stroke-width="17" stroke-linecap="round"/><ellipse cx="42" cy="189" rx="13" ry="5" fill="${k}"/><ellipse cx="104" cy="187" rx="13" ry="5" fill="${k}"/><path d="M48 104H92L101 142L80 146L72 126L62 146L41 142Z" fill="${f.sh}"/><rect x="47" y="101" width="46" height="8" rx="3" fill="#fff"/><path d="M52 114L45 140" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M46 60Q70 50 94 60L88 106H54Z" fill="${k}"/><path d="M70 64V104M54 76Q70 86 86 76M60 90H80M61 98H79" stroke="#0004" stroke-width="2" fill="none"/><rect x="65" y="46" width="13" height="16" fill="${k}"/><path d="M54 66L49 92L70 72" stroke="${k}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="72" cy="36" r="15" fill="${k}"/><circle cx="62" cy="38" r="3.5" fill="${k}"/><path d="M57 34Q57 14 74 16Q89 18 87 32Q80 23 72 23Q62 23 57 34Z" fill="${f.h}"/>${f.pap?`<rect x="46" y="1" width="54" height="31" rx="15" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.5"/><path d="M50 10Q54 5 58 10M60 7Q64 2 68 7M70 6Q74 1 78 6M80 7Q84 2 88 7M90 10Q94 5 97 11M50 18Q54 13 58 18M60 15Q64 10 68 15M70 14Q74 9 78 14M80 15Q84 10 88 15M90 18Q94 13 97 19M51 26Q55 21 59 26M62 23Q66 18 70 23M72 22Q76 17 80 22M82 23Q86 18 90 23M91 26Q95 22 98 27" stroke="#b5b5b5" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="46" y="27" width="54" height="5" rx="2.5" fill="#d8d8d8"/>`:''}${f.b?`<path d="M60 40Q72 58 86 42Q84 50 73 52Q62 50 60 40Z" fill="${f.h}"/>`:''}<circle cx="79" cy="36" r="2" fill="#111"/><path d="M74 31L83 32" stroke="#111" stroke-width="2"/><circle cx="73" cy="70" r="11" fill="${g}" stroke="#111" stroke-width="2"/><g class="arm"><rect x="84" y="61" width="36" height="11" rx="5" fill="${k}"/><circle cx="124" cy="67" r="13" fill="${g}" stroke="#111" stroke-width="2"/><ellipse cx="120" cy="62" rx="4" ry="3" fill="#fff5"/></g></g></svg>`}
+const face=f=>`<svg viewBox="41 10 38 46" width="30" height="36"><circle cx="60" cy="38" r="17" fill="${f.s}"/><path d="M43 37Q60 8 77 37Q70 25 60 25Q50 25 43 37Z" fill="${f.h}"/>${f.pap?`<rect x="39" y="9" width="42" height="22" rx="11" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.5"/><rect x="39" y="26" width="42" height="5" rx="2.5" fill="#d8d8d8"/>`:''}<circle cx="54" cy="40" r="2" fill="#111"/><circle cx="66" cy="40" r="2" fill="#111"/></svg>`;
+const CAT={V:'Слова',G:'Грамматика',I:'Неправильные глаголы',S:'Синонимы и антонимы',U:'Мои вопросы'};
+const TTL={V:'Переведи на английский',G:'Выбери верный вариант',I:'Неправильные глаголы',S:'Синонимы и антонимы',U:'Свой вопрос'};
+const Q={
+V:[["упрямый","stubborn","gentle","shy","lazy"],["достижение","achievement","advantage","adventure","argument"],["одолжить (кому-то)","lend","borrow","spend","owe"],["окружающая среда","environment","enjoyment","equipment","entrance"],["игнорировать","ignore","invite","insist","inform"],["доверять","trust","treat","trade","trip"],["нехватка","shortage","shortcut","shelter","shadow"],["смущённый","embarrassed","exhausted","excited","enormous"],["предотвращать","prevent","present","pretend","prefer"],["опыт","experience","experiment","expert","expense"],["разрешать","allow","alter","apply","admit"],["навык","skill","scale","shell","stake"]],
+G:[["She ___ to school every day.","goes","go","going","gone"],["He ___ TV when I called.","was watching","watched","watches","has watched"],["If it rains, we ___ at home.","will stay","would stay","stayed","stay will"],["I have lived here ___ 2019.","since","for","from","during"],["There isn't ___ milk.","any","some","a","many"],["She is ___ than her sister.","taller","tallest","more tall","tall"],["I'm interested ___ music.","in","on","at","of"],["He is afraid ___ dogs.","of","from","at","with"],["We ___ them since school.","have known","know","knew","are knowing"],["If I ___ rich, I'd buy a boat.","were","am","will be","would be"],["The book ___ by millions.","was read","read","is reading","has reading"],["I wish I ___ more time.","had","have","will have","would have"],["You ___ smoke here. It's forbidden.","mustn't","don't have to","needn't","shouldn't to"],["I look forward ___ you.","to seeing","to see","for seeing","seeing"],["I can't ___ this noise.","stand","stay","stick","step"]],
+I:[["Past of buy","bought","buyed","boughten","buy"],["Past of teach","taught","teached","tought","teaught"],["Participle of write","written","wrote","writed","writen"],["Participle of break","broken","broke","breaked","braken"],["Past of catch","caught","catched","cought","cutch"],["Participle of drive","driven","drove","drived","droven"],["Past of swim","swam","swum","swimmed","swom"],["Participle of forget","forgotten","forgot","forgetted","forgoten"],["Past of fly","flew","flown","flied","flyed"],["Past of think","thought","thinked","thoght","thaught"]],
+S:[["Synonym of huge","enormous","tiny","narrow","slight"],["Opposite of ancient","modern","old","rare","wise"],["Synonym of begin","start","finish","stop","delay"],["Opposite of generous","mean","kind","polite","rich"],["Synonym of quick","rapid","slow","steady","brief"],["Opposite of rough","smooth","hard","sharp","thick"],["Synonym of difficult","tough","simple","clear","mild"],["Synonym of buy","purchase","borrow","sell","owe"],["Opposite of accept","refuse","admit","allow","agree"]]};
+let S={nick:['','' ],ch:[6,7],rounds:3,cats:['V','G','I','S'],snd:true,uq:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('efn')||'{}'))}catch(e){}
+let W={};try{W=JSON.parse(localStorage.getItem('efn-w')||'{}')}catch(e){}
+let P={};try{P=JSON.parse(localStorage.getItem('efn-p')||'{}')}catch(e){}
+const BASE=[82,80,79,81,80,78,88,87,95];
+const $=id=>document.getElementById(id),sv=()=>{try{localStorage.setItem('efn',JSON.stringify(S))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=id=>['setup','game','end'].forEach(s=>$(s).hidden=s!==id);
+const kk=f=>/^Боец \d$/.test(f.k)?'':' «'+f.k+'»';
+const nm=p=>(S.nick[p]||'').trim()||F[S.ch[p]].dn||F[S.ch[p]].k;
+/* звук */
+let AC;const ctx=()=>AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+function beep(f,d,t='sine',v=.12,at=0){if(!S.snd)return;try{const A=ctx(),o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(A.destination);const s=A.currentTime+at;o.start(s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d)}catch(e){}}
+function noise(d,v,fr=800){if(!S.snd)return;try{const A=ctx(),b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();f.type='lowpass';f.frequency.value=fr;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(A.destination);s.start()}catch(e){}}
+const sPunch=big=>{noise(big?.35:.18,big?.5:.35,big?500:900);beep(big?70:100,.2,'sine',.3)},sBell=()=>{beep(1700,1.2,'sine',.15);beep(2300,1,'sine',.07)},sBad=()=>beep(140,.3,'sawtooth',.09),crowd=()=>noise(1.6,.12,1500);
+$('snd').onclick=()=>{S.snd=!S.snd;$('snd').textContent=S.snd?'🔊':'🔇';sv()};$('snd').textContent=S.snd?'🔊':'🔇';
+/* свои вопросы */
+function parseQ(t){const rows=[],pairs=[];let bad=0;
+  t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;
+    const sep=/[;\t|]/.test(l)?/[;\t|]/:(l.includes(',')?',':null);
+    const p=sep?l.split(sep).map(x=>x.trim()).filter(Boolean):[];
+    if(p.length>=3)rows.push(['U',p[0],p[1],...p.slice(2,5)]);else if(p.length===2)pairs.push(p);else bad++});
+  if(pairs.length>=2)pairs.forEach(([a,b])=>rows.push(['U',a,b,...sh(pairs.filter(x=>x[1]!==b).map(x=>x[1])).slice(0,3)]));else bad+=pairs.length;
+  return{q:rows,bad}}
+let UQ=[];
+function applyUQ(auto){const r=parseQ($('uq').value);UQ=r.q;S.uq=$('uq').value;
+  $('ust').textContent=UQ.length?`Загружено вопросов: ${UQ.length}`+(r.bad?` (пропущено строк: ${r.bad})`:''):($('uq').value.trim()?'Не удалось разобрать строки. Проверь формат.':'');
+  if(UQ.length&&!auto&&!S.cats.includes('U'))S.cats=['U'];
+  if(!UQ.length)S.cats=S.cats.filter(c=>c!=='U').length?S.cats.filter(c=>c!=='U'):['V'];
+  sv();catUI()}
+/* меню */
+function grp(id,items,get,set){const b=$(id);b.innerHTML='';items.forEach(([v,t])=>{const x=document.createElement('button');x.textContent=t;x.className=get(v)?'on':'';x.onclick=()=>{set(v);sv();[...b.children].forEach(c=>c.classList.remove('on'));x.classList.add('on')};b.appendChild(x)})}
+function catUI(){const b=$('cats');b.innerHTML='';Object.keys(CAT).forEach(c=>{if(c==='U'&&!UQ.length)return;const x=document.createElement('button');x.textContent=CAT[c]+(c==='U'?' ('+UQ.length+')':'');x.className=S.cats.includes(c)?'on':'';x.onclick=()=>{if(S.cats.includes(c)){if(S.cats.length>1)S.cats=S.cats.filter(y=>y!==c)}else S.cats.push(c);x.className=S.cats.includes(c)?'on':'';sv()};b.appendChild(x)})}
+function p4p(){const t=$('p4p');if(!t)return;
+  const rows=F.map((f,i)=>{const r=P[i]||{w:0,l:0};return{i,f,w:r.w||0,l:r.l||0,pts:BASE[i]+3*(r.w||0)-2*(r.l||0)}}).sort((a,b)=>b.pts-a.pts||a.i-b.i);
+  t.innerHTML='<tr><th>#</th><th>Боец</th><th class="hide">Откуда</th><th class="hide">Стиль</th><th>В–П</th><th>Очки</th></tr>';
+  rows.forEach((r,k)=>{const tr=document.createElement('tr');if(k<3)tr.className='top';
+    const nmx=(r.f.boss?'👑 ':'')+(r.f.dn||r.f.k);
+    tr.innerHTML='<td>'+(k+1)+'</td><td><div class="fn">'+face(r.f)+'<span></span></div></td><td class="hide"></td><td class="hide"></td><td>'+r.w+'–'+r.l+'</td><td class="sc">'+r.pts+'</td>';
+    tr.querySelector('span').textContent=nmx;tr.children[2].textContent=r.f.c;tr.children[3].textContent=r.f.sp;t.appendChild(tr)})}
+function setupUI(){
+  $('pcs').innerHTML='';
+  [0,1].forEach(p=>{const d=document.createElement('div');d.className='pn pc';d.style.borderTopColor=GC[p];
+    d.innerHTML=`<h3 class="hd" style="color:${GC[p]}">${CN[p]}</h3><input maxlength="16" placeholder="Имя бойца (впиши любое)"><div class="chs"></div><div class="desc"></div><div class="hint">Отвечай кликом по портрету своего бойца рядом с вариантом ответа.</div>`;
+    const inp=d.querySelector('input');inp.value=S.nick[p];inp.oninput=()=>{S.nick[p]=inp.value;sv()};
+    const box=d.querySelector('.chs'),ds=d.querySelector('.desc'),sd=()=>{const f=F[S.ch[p]];ds.innerHTML=`<b>${f.n}</b>, ${f.c}<br>🥋 База: ${f.sp}<br>📖 ${f.bio}<br>⭐ ${f.d}<br>⚡ Спецприём: ${f.u}`};
+    [6,7,8,0,1,2,3,4,5].forEach(i=>{const f=F[i];const b=document.createElement('button');b.innerHTML=fsvg(f,GC[p])+(f.boss?'👑 ':'')+(f.dn||f.k);b.className=S.ch[p]===i?'on':'';b.onclick=()=>{S.ch[p]=i;[...box.children].forEach(x=>x.classList.toggle('on',x===b));sd();sv()};box.appendChild(b)});
+    sd();$('pcs').appendChild(d)});
+  if(![2,3,4].includes(S.rounds))S.rounds=3;grp('rds',[[2,'10 вопросов (2 раунда)'],[3,'15 вопросов (3 раунда)'],[4,'20 вопросов (4 раунда)']],v=>S.rounds===v,v=>S.rounds=v);
+  $('uq').value=S.uq||'';applyUQ(true);
+  const w=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,5);$('wins').textContent=w.length?'Зал славы: '+w.map(([n,v])=>n+' — '+v).join(' · '):'';p4p()}
+$('ufb').onclick=()=>$('uf').click();
+$('uf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('uq').value=r.result;applyUQ(false)};r.readAsText(f,'utf-8');e.target.value=''};
+$('uap').onclick=()=>applyUQ(false);
+$('ucl').onclick=()=>{$('uq').value='';applyUQ(false)};
+$('utp').onclick=()=>{const t='# Формат: вопрос; верный; неверный; неверный; неверный\n# Или пары: слово; перевод\napple; яблоко\ntable; стол\nwindow; окно\nbook; книга\nShe ___ to school; goes; go; going; gone\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='шаблон-вопросов.txt';a.click()};
+/* бой */
+const QPR=5;let G,cur,pool=[],timer;
+function mkpool(){pool=[];S.cats.forEach(c=>(c==='U'?UQ:Q[c]).forEach(q=>pool.push(c==='U'?q:[c,...q])));pool=sh(pool)}
+function overlay(html,ms,cb,cls=''){const o=document.createElement('div');o.className='ov '+cls;o.innerHTML=html;document.body.appendChild(o);setTimeout(()=>{o.remove();cb&&cb()},ms)}
+function start(){
+  G={hp:[100,100],en:[0,0],st:[0,0],best:[0,0],ok:[0,0],tot:[0,0],dm:[0,0],fast:[1e9,1e9],frz:[0,0],rdm:[[0,0]],round:1,qi:0,t0:0,over:false,tko:false};
+  mkpool();cur=null;G.mx=[0,1].map(p=>S.ch[p]===8?130:100);G.hp=G.mx.slice();
+  $('sb').innerHTML='';
+  const bug=p=>{const f=F[S.ch[p]],d=document.createElement('div');d.className='fb';d.id='fb'+p;d.style.borderTopColor=GC[p];
+    d.innerHTML=`<div class="n"></div><div class="s">${f.n}${kk(f)}</div><div class="bar"><i style="background:${GC[p]}"></i><b></b></div><div class="bar en"><i></i></div><button>⚡ ${f.u}</button><div class="st"></div>`;
+    d.querySelector('.n').textContent=nm(p);d.querySelector('button').onclick=()=>special(p);return d};
+  const c=document.createElement('div');c.className='cn';c.innerHTML='<div class="r" id="rn"></div><div class="t" id="qn"></div><div class="t" id="cl"></div>';
+  $('sb').append(bug(0),c,bug(1));
+  [0,1].forEach(p=>{const e=$('fg'+p);e.className='fgw';e.style.zoom=F[S.ch[p]].boss?1.12:1;e.innerHTML=fsvg(F[S.ch[p]],GC[p])});
+  $('qt').textContent='';$('qw').textContent='';$('opts').innerHTML='';$('msg').textContent='';$('vig').classList.remove('on');
+  show('game');upd();
+  const f0=F[S.ch[0]],f1=F[S.ch[1]];
+  const side=(p,f,cl)=>`<div class="${cl}">${fsvg(f,GC[p])}<b></b><small>${f.n}${kk(f)}, ${f.c}</small><em>${f.d}</em></div>`;
+  const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="fc"><div class="top">Главный бой вечера · ${S.rounds*QPR} вопросов, ${S.rounds} раунда(ов)</div><div class="tape">${side(0,f0,'a')}<div class="v">VS</div>${side(1,f1,'b')}</div></div>`;
+  o.querySelector('.a b').textContent=nm(0);o.querySelector('.b b').textContent=nm(1);
+  o.querySelector('.a b').style.color=GC[0];o.querySelector('.b b').style.color='#6d9bff';
+  document.body.appendChild(o);beep(110,.5,'sawtooth',.1);
+  setTimeout(()=>{o.remove();roundStart(true)},3600);
+  clearInterval(timer);timer=setInterval(tick,100)}
+function countdown(cb){
+  const o=document.createElement('div');o.className='ov cdo';document.body.appendChild(o);let n=3;
+  (function step(){
+    const fx=document.createElement('div');fx.className='flash';document.body.appendChild(fx);setTimeout(()=>fx.remove(),450);
+    document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),400);
+    if(n>0){o.innerHTML='<div class="big cd">'+n+'</div>';noise(.3,.5,400);beep(150-n*20,.35,'sawtooth',.2);n--;setTimeout(step,950)}
+    else{o.innerHTML='<div class="big cd fight">БОЙ!</div>';sBell();crowd();beep(90,.6,'sawtooth',.25);setTimeout(()=>{o.remove();cb()},1100)}})()}
+function roundStart(first){
+  sBell();overlay(`<div><div class="big">Раунд ${G.round}</div><div class="top" style="color:#d9b44a;font-size:1.4rem;letter-spacing:.3em">${first?'ПРИГОТОВИТЬСЯ':'БОЙ!'}</div></div>`,first?1600:1500,()=>{if(first)countdown(()=>{G.t0=Date.now();next()});else next()})}
+function qview(c,t){let m;
+  if(c==='V')return['Как по-английски?','«'+t+'»'];
+  if(c==='G')return['Вставь пропущенное слово в предложение',t];
+  if(c==='I'){if(m=/^Past of (.+)/.exec(t))return['Прошедшее время (Past Simple) глагола',m[1]];if(m=/^Participle of (.+)/.exec(t))return['Третья форма (Past Participle) глагола',m[1]]}
+  if(c==='S'){if(m=/^Synonym of (.+)/.exec(t))return['Выбери СИНОНИМ (близкое по смыслу слово) к слову',m[1]];if(m=/^Opposite of (.+)/.exec(t))return['Выбери АНТОНИМ (слово с противоположным смыслом) к слову',m[1]]}
+  return['Выбери правильный ответ',t]}
+function next(){
+  if(G.over)return;
+  if(G.qi>=QPR){
+    if(G.round>=S.rounds){G.over=true;clearInterval(timer);sBell();return overlay('<div class="big">Конец боя</div>',1800,()=>finish('dec'))}
+    G.round++;G.qi=0;G.rdm.push([0,0]);cur=null;return roundStart(false)}
+  if(!pool.length)mkpool();
+  const q=pool.pop();G.qi++;
+  cur={cat:q[0],text:q[1],right:q[2],opts:sh(q.slice(2)),lock:[false,false],done:false,t:Date.now()};
+  const qv=qview(cur.cat,cur.text);$('qt').textContent=qv[0]+' (вопрос '+G.qi+' из '+QPR+')';$('qw').textContent=qv[1];$('opts').innerHTML='';
+  cur.opts.forEach((o,i)=>{const d=document.createElement('div');d.className='pn o';d.id='o'+i;d.innerHTML='<button class="k k0"></button><span class="x"></span><button class="k k1"></button>';d.children[1].textContent=o;
+    [0,1].forEach(p=>{const b=d.children[p?2:0];b.innerHTML=face(F[S.ch[p]])+'<span></span>';b.lastChild.textContent=nm(p);b.title='Ответить за '+nm(p);b.onclick=()=>answer(p,i)});$('opts').appendChild(d)});
+  $('msg').textContent='Нажми на своего бойца рядом с верным ответом';upd()}
+function upd(){
+  [0,1].forEach(p=>{const f=$('fb'+p);if(!f)return;
+    f.querySelector('.bar i').style.width=Math.max(0,G.hp[p]/G.mx[p]*100)+'%';f.querySelector('.bar b').textContent=Math.max(0,Math.round(G.hp[p]));
+    f.querySelector('.en i').style.width=G.en[p]+'%';
+    const u=f.querySelector('button');u.disabled=G.en[p]<100||G.hp[p]<=0;u.classList.toggle('rdy',G.en[p]>=100&&G.hp[p]>0);
+    f.querySelector('.st').textContent=G.st[p]>=2?'🔥 Серия ×'+G.st[p]:'';f.classList.toggle('frz',G.frz[p]>Date.now())});
+  $('rn').textContent='РАУНД '+G.round+'/'+S.rounds;$('qn').textContent=G.t0?'Вопрос '+Math.min(G.qi,QPR)+'/'+QPR:'';}
+function fl(p,t,c){const el=$('fg'+p),s=document.createElement('span');s.className='fl';s.textContent=t;s.style.color=c;el.appendChild(s);setTimeout(()=>s.remove(),900)}
+function rs(el,c,ms=1100){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)}
+function punch(a,d,big){
+  const A=$('fg'+a),D=$('fg'+d),st=$('stage'),dir=a?-1:1,gap=st.clientWidth*.6-260,lx=Math.max(40,Math.min(320,gap*.85)),dur=big?'.95s':'.6s';
+  A.style.setProperty('--lx',dir*lx+'px');A.style.setProperty('--dur',dur);
+  D.style.setProperty('--kx',dir*(big?60:28)+'px');D.style.setProperty('--kr',dir*(big?16:8)+'deg');D.style.setProperty('--dur',dur);
+  rs(A,'punch');
+  setTimeout(()=>{rs(D,'hurt');const i=document.createElement('div');i.className='imp';i.textContent=big?'НОКДАУН!':['БАМ!','УДАР!','ПРЯМОЙ!','ХУК!'][Math.random()*4|0];
+    const r=D.getBoundingClientRect(),sr=st.getBoundingClientRect();i.style.left=(r.left-sr.left+r.width/2)+'px';st.appendChild(i);setTimeout(()=>i.remove(),600);
+    sPunch(big);document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),400)},big?320:210);
+  if(big){st.classList.add('zoom');setTimeout(()=>st.classList.remove('zoom'),1200)}}
+function hit(a,d,dmg,big){
+  G.hp[d]-=dmg;G.dm[a]+=dmg;G.rdm[G.rdm.length-1][a]+=dmg;
+  punch(a,d,big);setTimeout(()=>{fl(d,'-'+dmg,'#ff4d4d');upd()},230)}
+function answer(p,i){
+  if(!G||G.over||!cur||cur.done||cur.lock[p])return;
+  if(G.frz[p]>Date.now()){beep(120,.1,'square',.06);return}
+  const el=$('o'+i),f=S.ch[p],o=1-p;G.tot[p]++;
+  if(cur.opts[i]===cur.right){
+    cur.done=true;G.ok[p]++;G.st[p]++;G.st[o]=0;G.best[p]=Math.max(G.best[p],G.st[p]);
+    const dt=Date.now()-cur.t;G.fast[p]=Math.min(G.fast[p],dt);
+    let d=8+Math.min(G.st[p]-1,5)*2,note='';
+    if(f===1&&dt<3000){d+=4;note=' · молниеносно!'}if(f===0)d+=3;if(f===8)d+=5;if((f===2||f===8)&&Math.random()<.25){d*=2;note=' · критический!'}if(f===6&&G.st[p]%3===0){d*=2;note=' · сила гор!'}
+    G.en[p]=Math.min(100,G.en[p]+(f===3||f===8?35:25));
+    if(f===4){G.hp[p]=Math.min(G.mx[p],G.hp[p]+6);fl(p,'+6','#22c55e')}
+    el.classList.add('ok');$('msg').textContent=nm(p)+' попадает: −'+d+note;
+    hit(p,o,d,false);upd();
+    if(endCheck(p,o))return;setTimeout(next,1300)
+  }else{
+    cur.lock[p]=true;if(f!==7)G.st[p]=0;el.classList.add('n'+p);sBad();
+    const pen=f===0?8:(f===5||f===8)?0:5;
+    if(pen){G.hp[p]-=pen;fl(p,'-'+pen,'#ff4d4d');rs($('fg'+p),'hurt');if(G.hp[p]<=0)G.tko=true}
+    $('msg').textContent=nm(p)+' ошибся'+(pen?': −'+pen+' HP':'')+'!';upd();
+    if(endCheck(o,p))return;
+    if(cur.lock[0]&&cur.lock[1])reveal('Оба ошиблись')}}
+function reveal(t){cur.done=true;cur.opts.forEach((o,j)=>{if(o===cur.right)$('o'+j).classList.add('ok')});$('msg').textContent=t+'. Верно: '+cur.right;upd();setTimeout(next,2200)}
+function special(p){
+  if(!G||G.over||!cur||cur.done||G.en[p]<100||G.hp[p]<=0)return;
+  const f=F[S.ch[p]],o=1-p;G.en[p]=0;G.st[o]=0;
+  const c=document.createElement('div');c.className='cut';c.style.background=`linear-gradient(90deg,${GC[p]},#000)`;c.innerHTML=`<small>Спецприём</small>${f.u}!`;document.body.appendChild(c);setTimeout(()=>c.remove(),1400);
+  const fx=document.createElement('div');fx.className='flash';document.body.appendChild(fx);setTimeout(()=>fx.remove(),450);
+  [300,450,700,1000].forEach((x,i)=>beep(x,.2,'square',.09,i*.07));
+  cur.done=true;$('msg').textContent=nm(p)+': '+f.u+'! −'+(S.ch[p]===8?50:35);
+  setTimeout(()=>{if(G.over)return;hit(p,o,S.ch[p]===8?50:35,true);G.frz[o]=Date.now()+2000;upd();if(endCheck(p,o))return;setTimeout(next,1800)},800);upd()}
+function endCheck(a,d){
+  if(G.over)return true;if(G.hp[0]>0&&G.hp[1]>0)return false;
+  G.over=true;clearInterval(timer);
+  const w=G.hp[0]>0?0:G.hp[1]>0?1:-1,L=w<0?-1:1-w;
+  setTimeout(()=>{if(L>=0){const D=$('fg'+L);D.style.setProperty('--kd',(L?88:-88)+'deg');D.style.setProperty('--kx',(L?40:-40)+'px');D.classList.add('down')}$('vig').classList.add('on');crowd();$('stage').classList.add('zoom')},700);
+  setTimeout(()=>finish('ko',w),3200);return true}
+function tick(){
+  if(!G||!G.t0||G.over)return;const now=Date.now();
+  const s=Math.floor((now-G.t0)/1000);$('cl').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(cur&&!cur.done){const r=1-(now-cur.t)/12000;$('tm').style.width=Math.max(0,r*100)+'%';$('tm').style.background=r<.3?'#e11d2e':'var(--gold)';if(r<=0){G.st=[0,0];reveal('Время вышло')}}
+  upd()}
+function finish(how,w){
+  clearInterval(timer);$('vig').classList.remove('on');$('stage').classList.remove('zoom');
+  const pts=[0,0];G.rdm.forEach(r=>{if(r[0]>r[1]){pts[0]+=10;pts[1]+=9}else if(r[1]>r[0]){pts[1]+=10;pts[0]+=9}else{pts[0]+=10;pts[1]+=10}});
+  let m;
+  if(how==='ko'){m=w<0?'Двойной нокаут':(G.tko?'Технический нокаут':'Победа нокаутом')}
+  else{w=pts[0]>pts[1]?0:pts[1]>pts[0]?1:(G.hp[0]>G.hp[1]?0:G.hp[1]>G.hp[0]?1:-1);m=w<0?'Ничья':'Победа решением судей'}
+  show('end');
+  const s=Math.floor((Date.now()-G.t0)/1000);
+  $('em').textContent=m;
+  if(w>=0){$('eav').innerHTML=fsvg(F[S.ch[w]],GC[w]);$('ew').textContent='🏆 '+nm(w)+' · '+F[S.ch[w]].n+kk(F[S.ch[w]])+(how==='ko'?' · раунд '+G.round+', '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'');
+    W[nm(w)]=(W[nm(w)]||0)+1;try{localStorage.setItem('efn-w',JSON.stringify(W))}catch(e){}
+    if(S.ch[0]!==S.ch[1]){const a=S.ch[w],b=S.ch[1-w];(P[a]=P[a]||{w:0,l:0}).w++;(P[b]=P[b]||{w:0,l:0}).l++;try{localStorage.setItem('efn-p',JSON.stringify(P))}catch(e){}}crowd();sBell()}
+  else{$('eav').innerHTML='🤝';$('ew').textContent=''}
+  const T=(el,rows)=>{el.innerHTML='';rows.forEach((r,i)=>{const tr=document.createElement('tr');r.forEach(c=>{const x=document.createElement(i===0?'th':'td');x.textContent=c;tr.appendChild(x)});el.appendChild(tr)})};
+  const sc=[['Карточка судей',nm(0),nm(1)]];G.rdm.forEach((r,i)=>{const a=r[0]>r[1]?[10,9]:r[1]>r[0]?[9,10]:[10,10];sc.push(['Раунд '+(i+1),a[0],a[1]])});sc.push(['Итого',pts[0],pts[1]]);T($('sc'),sc);
+  const acc=p=>G.tot[p]?Math.round(G.ok[p]/G.tot[p]*100)+'%':'—',fs=p=>G.fast[p]<1e9?(G.fast[p]/1000).toFixed(2)+' с':'—';
+  T($('stats'),[['Статистика',nm(0),nm(1)],['Урон нанесён',G.dm[0],G.dm[1]],['Точных ответов',G.ok[0],G.ok[1]],['Точность',acc(0),acc(1)],['Лучшая серия',G.best[0],G.best[1]],['Быстрейший ответ',fs(0),fs(1)]])}
+document.addEventListener('keydown',e=>{
+  if($('game').hidden||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  for(let p=0;p<2;p++){const i=K[p].indexOf(e.code);if(i>-1&&cur&&i<cur.opts.length){e.preventDefault();return answer(p,i)}}
+  if(e.code in SPK){e.preventDefault();special(SPK[e.code])}});
+$('go').onclick=start;$('again').onclick=start;$('menu').onclick=()=>{clearInterval(timer);setupUI();show('setup')};
+setupUI();
 </script>
 </body>
 </html>
